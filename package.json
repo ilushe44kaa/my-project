@@ -1,0 +1,13 @@
+{
+  "name": "private-messenger",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test.mjs && node test-relay.mjs && node test-e2e.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

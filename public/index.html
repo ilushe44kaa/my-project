@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Приватный чат</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app" id="app" data-view="list">
+
+  <aside class="side">
+    <header class="side-head">
+      <h1>Приватный чат</h1>
+      <span class="status" id="status" data-state="offline">нет связи</span>
+    </header>
+    <button class="primary" id="openAdd" type="button">Добавить контакт</button>
+    <ul class="contacts" id="contacts"></ul>
+    <p class="none" id="noContacts">Контактов пока нет. Добавьте первый: понадобится обменяться с собеседником приглашениями.</p>
+    <div class="side-foot"><button class="link" id="openVault" type="button">Сохранение контактов и ключей</button></div>
+  </aside>
+
+  <main class="main">
+    <section class="welcome" id="welcome">
+      <h2>Переписка без аккаунтов</h2>
+      <p>Здесь нет номеров, почты и регистрации. Вы добавляете собеседника, обменявшись одноразовыми приглашениями, и дальше пишете друг другу.</p>
+      <p>Сообщения шифруются на вашем устройстве. Сервер видит только одинаковые по размеру зашифрованные пакеты, но не тексты и не имена.</p>
+      <p>Сообщения уходят с задержкой в несколько секунд: так не видно, когда именно вы пишете. Чтобы скрыть IP-адрес, открывайте чат через Tor Browser.</p>
+    </section>
+
+    <section class="chat" id="chat" hidden>
+      <header class="chat-head">
+        <button class="icon" id="back" type="button" aria-label="К списку контактов">←</button>
+        <div class="t"><b id="chatName"></b><small id="chatSafety"></small></div>
+      </header>
+      <div class="verify" id="verify" hidden>
+        <b>Сверьте номер безопасности</b>
+        <span class="num" id="verifyNum"></span>
+        <p>Прочитайте его собеседнику голосом или покажите лично. Если номера совпали, никто не подменил приглашения по дороге.</p>
+        <button class="ghost" id="verified" type="button">Номера совпали</button>
+      </div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="note"><span>Enter отправляет, Shift+Enter переносит строку.</span><span id="count"></span></div>
+      <div class="composer">
+        <textarea id="msg" rows="1" placeholder="Сообщение" aria-label="Сообщение"></textarea>
+        <button class="primary" id="send" type="button">Отправить</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="addDlg">
+  <div class="dlg">
+    <header><h2>Добавить контакт</h2><button class="icon" type="button" data-close aria-label="Закрыть">✕</button></header>
+    <p class="lead">Оба собеседника делают одни и те же три шага. Приглашения передавайте мимо этого чата: в другом мессенджере или лично.</p>
+    <ol class="steps">
+      <li>
+        <h3>Создайте своё приглашение</h3>
+        <p>Это одноразовый ключ для этого контакта. Отправьте его собеседнику.</p>
+        <button class="ghost" id="mkInvite" type="button">Создать приглашение</button>
+        <div class="code" id="myInvite" hidden></div>
+        <button class="ghost" id="copyInvite" type="button" hidden>Скопировать</button>
+      </li>
+      <li>
+        <h3>Вставьте приглашение собеседника</h3>
+        <textarea id="theirInvite" rows="3" placeholder="Длинная строка из букв и цифр" aria-label="Приглашение собеседника"></textarea>
+      </li>
+      <li>
+        <h3>Назовите контакт</h3>
+        <p>Имя видно только вам.</p>
+        <input id="contactName" maxlength="40" placeholder="Например, Макс" aria-label="Имя контакта">
+      </li>
+    </ol>
+    <footer><button class="ghost" type="button" data-close>Отмена</button><button class="primary" id="doAdd" type="button">Добавить контакт</button></footer>
+  </div>
+</dialog>
+
+<dialog id="vaultDlg">
+  <div class="dlg">
+    <header><h2>Сохранение</h2><button class="icon" type="button" data-close aria-label="Закрыть">✕</button></header>
+    <p class="lead" id="vaultState"></p>
+    <p>Сохраняются контакты и ключи, история сообщений не сохраняется. Данные шифруются вашим паролем. Если забудете пароль, восстановить их будет нельзя.</p>
+    <div class="row" id="vaultNew">
+      <input id="vaultPass" type="password" placeholder="Пароль" autocomplete="off" aria-label="Пароль">
+      <button class="primary" id="saveVault" type="button">Сохранить</button>
+      <button class="ghost" id="loadVault" type="button">Загрузить сохранённое</button>
+    </div>
+    <div class="row" id="vaultOn" hidden>
+      <input id="newPass" type="password" placeholder="Новый пароль" autocomplete="off" aria-label="Новый пароль">
+      <button class="ghost" id="changePass" type="button">Сменить пароль</button>
+      <button class="ghost" id="saveNow" type="button">Сохранить сейчас</button>
+    </div>
+  </div>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
